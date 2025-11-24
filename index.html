@@ -4,9 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=1920, initial-scale=1.0">
   <title>Hacker News Live Headline Dashboard</title>
-  <link rel="stylesheet" href="styles.css">
-  <!-- Google Fonts: Momo Trust Display & Roboto Mono -->
-  <link href="https://fonts.googleapis.com/css2?family=Momo+Trust+Display:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script>
+    // Theme selection logic
+    const params = new URLSearchParams(window.location.search);
+    const theme = params.get('theme') || 'default';
+    let themeCss = 'styles-default.css';
+    let fontLinks = '';
+    if (theme === 'neon') {
+      themeCss = 'styles-neon.css';
+      fontLinks = '<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">';
+    } else {
+      fontLinks = '<link href="https://fonts.googleapis.com/css2?family=Momo+Trust+Display:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">';
+    }
+    document.write(`<link rel="stylesheet" href="${themeCss}">`);
+    document.write(fontLinks);
+  </script>
   <!-- QRCode.js (lightweight QR code generator) -->
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <!-- day.js (lightweight date library) and relativeTime plugin -->
