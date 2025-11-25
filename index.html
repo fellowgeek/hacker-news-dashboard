@@ -25,16 +25,10 @@
     } else if (theme === 'glass') {
       themeCss = 'styles-glass.css';
       fontLinks = '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800&family=Montserrat:wght@800&display=swap" rel="stylesheet">';
-    } else if (theme === 'scifi') {
-      themeCss = 'styles-scifi.css';
-      fontLinks = '<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Audiowide&family=Share+Tech+Mono&display=swap" rel="stylesheet">';
-    } else if (theme === 'dark') {
-      themeCss = 'styles-dark.css';
-      fontLinks = '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800&family=Montserrat:wght@800&family=Poppins:wght@400;700&display=swap" rel="stylesheet">';
     } else {
       fontLinks = '<link href="https://fonts.googleapis.com/css2?family=Momo+Trust+Display:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">';
     }
-    document.write(`<link rel="stylesheet" href="${themeCss}">`);
+    document.write(`<link rel="stylesheet" href="assets/css/${themeCss}">`);
     document.write(fontLinks);
   </script>
   <!-- QRCode.js (lightweight QR code generator) -->
@@ -51,6 +45,6 @@
     <div id="subheadline" class="subheadline"></div>
   </div>
   <div id="qr" class="qr"></div>
-  <script src="main.js"></script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>

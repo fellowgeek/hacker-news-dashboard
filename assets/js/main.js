@@ -61,8 +61,8 @@ function renderStory(story) {
 	const qrUrl = getStoryUrl(story);
 	new QRCode(qrEl, {
 		text: qrUrl,
-		width: 160,
-		height: 160,
+		width: 140,
+		height: 140,
 		colorDark: '#000000',
 		colorLight: '#ffffff',
 		correctLevel: QRCode.CorrectLevel.H

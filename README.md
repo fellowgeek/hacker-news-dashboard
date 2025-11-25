@@ -18,6 +18,7 @@ A fullscreen digital signage dashboard for displaying live Hacker News headlines
 - **Live Clock:** Local time displayed in the top-left corner.
 - **Automatic Refresh:** Headlines update every 60 seconds.
 - **Responsive Design:** Looks great on TVs, monitors, and projectors.
+- **Multiple Themes:** Choose from 6 different visual styles including Neon, Newspaper, and Glass.
 
 ---
 
@@ -49,6 +50,19 @@ Simply open `index.html` in your web browser. No build step or server required.
 - To display the top story instead, add `?feed=top` to the URL:
 	- Example: `index.html?feed=top`
 
+### Change Theme
+
+- To change the visual style, add `?theme=<name>` to the URL.
+- Available themes:
+	- `default` (Clean hacker news theme)
+	- `neon` (Cyberpunk/Sci-fi)
+	- `newspaper` (Classic serif print style)
+	- `popart` (Bold, colorful comic style)
+	- `pastel` (Soft, elegant light mode)
+	- `glass` (Modern frosted glass effect)
+- Example: `index.html?theme=neon`
+- You can combine parameters: `index.html?feed=top&theme=newspaper`
+
 ### Digital Signage / TV Mode
 
 - For best results, use in fullscreen mode (F11 or browser's fullscreen button).
@@ -58,8 +72,9 @@ Simply open `index.html` in your web browser. No build step or server required.
 
 ## Customization
 
-- **Headline Font:** Uses [Momo Trust Display](https://fonts.google.com/specimen/Momo+Trust+Display) for headlines and [Roboto Mono](https://fonts.google.com/specimen/Roboto+Mono) for clock.
-- **Colors & Layout:** Edit `styles.css` to change colors, spacing, or font sizes.
+- **Themes:** The dashboard supports multiple themes. Check `assets/css/` for `styles-*.css` files to see how they are implemented.
+- **Headline Font:** Fonts are dynamically loaded based on the selected theme.
+- **Colors & Layout:** Edit the specific theme CSS file (e.g., `styles-neon.css`) to customize that theme.
 - **Refresh Interval:** Change the refresh rate in `main.js` (default: 60 seconds).
 - **Feed Type:** Set the `FEED_TYPE` variable in `main.js` to `'top'` or `'new'` for a fixed feed.
 

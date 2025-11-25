@@ -53,8 +53,8 @@ body:after {
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -55%);
-  width: 70vw;
+  transform: translate(-50%, -50%);
+  width: 80vw;
   text-align: center;
 }
 .headline {
@@ -105,7 +105,7 @@ body:after {
   bottom: 40px;
   right: 60px;
   background: rgba(255,255,255,0.95);
-  padding: 22px;
+  padding: 12px;
   border-radius: 14px;
   box-shadow: 0 6px 28px rgba(232,200,150,0.2), 0 3px 12px rgba(191,174,158,0.15), inset 0 1px 0 rgba(255,255,255,0.8);
   border: 2px solid rgba(232,216,200,0.5);

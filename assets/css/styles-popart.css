@@ -16,7 +16,7 @@ body:before {
   top: 0; left: 0; width: 100vw; height: 100vh;
   pointer-events: none;
   background: radial-gradient(circle, #1a1a1a 1px, transparent 1px);
-  background-size: 8px 8px;
+  background-size: 16px 16px;
   opacity: 0.15;
   z-index: 0;
 }
@@ -50,13 +50,14 @@ body:after {
   box-shadow: 5px 5px 0 #ff0066, 10px 10px 0 #1a1a1a, 10px 10px 20px rgba(0,0,0,0.3);
   transform: rotate(-1deg);
   text-shadow: 3px 3px 0 rgba(255,0,102,0.3);
+  min-width: 525px;
 }
 .main {
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -55%);
-  width: 70vw;
+  transform: translate(-50%, -50%);
+  width: 80vw;
   text-align: center;
 }
 .headline {
@@ -78,7 +79,7 @@ body:after {
   transform: rotate(-0.5deg);
   position: relative;
   animation: popBounce 3s ease-in-out infinite;
-  letter-spacing: 4px;
+  letter-spacing: 10px;
 }
 @keyframes popBounce {
   0%, 100% { transform: rotate(-0.5deg) translateY(0); }
@@ -117,7 +118,7 @@ body:after {
   bottom: 40px;
   right: 60px;
   background: #fff;
-  padding: 22px;
+  padding: 12px;
   border-radius: 20px;
   box-shadow: 5px 5px 0 #ff0066, 10px 10px 0 #1a1a1a, 10px 10px 25px rgba(0,0,0,0.3);
   border: 5px solid #1a1a1a;

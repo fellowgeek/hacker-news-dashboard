@@ -52,7 +52,7 @@ body:after {
   padding: 8px 24px;
   box-shadow: 0 0 16px #00eaff, 0 0 4px #fff, inset 0 0 8px rgba(0,234,255,0.2);
   border: 2px solid #00eaff;
-  text-shadow: 0 0 8px #00eaff, 0 0 16px #00eaff;
+  text-shadow: 0 0 2px #00eaff, 0 0 2px #00eaff;
   animation: clockGlow 2s ease-in-out infinite alternate;
 }
 @keyframes clockGlow {
@@ -63,8 +63,8 @@ body:after {
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -55%);
-  width: 70vw;
+  transform: translate(-50%, -50%);
+  width: 80vw;
   text-align: center;
 }
 .headline {
@@ -82,7 +82,7 @@ body:after {
   border: 2px solid #ff00cc;
   box-shadow: 0 0 24px #ff00cc, 0 0 12px #00eaff, inset 0 0 16px rgba(255,0,204,0.15);
   text-shadow: 0 0 12px #ff00cc, 0 0 24px #ff00cc, 2px 2px 0 #00eaff, -2px -2px 0 #00eaff;
-  animation: glitch 1.8s infinite linear alternate;
+  animation: glitch 4.8s infinite linear alternate;
 }
 @keyframes glitch {
   0% { text-shadow: 2px 0 #00eaff, -2px 0 #ff00cc, 0 0 12px #ff00cc; }
@@ -99,12 +99,8 @@ body:after {
   opacity: 0.95;
   color: #00eaff;
   background: rgba(10,10,26,0.55);
-  border-radius: 12px;
   padding: 0.5vw 1vw;
-  border: 2px solid #00eaff;
-  box-shadow: 0 0 16px #00eaff, 0 0 4px #fff, inset 0 0 8px rgba(0,234,255,0.15);
-  text-shadow: 0 0 12px #00eaff, 0 0 24px #00eaff, 0 0 4px #fff;
-  animation: subGlow 2.5s ease-in-out infinite alternate;
+  text-shadow: 0 0 2px #00eaff, 0 0 2px #00eaff, 0 0 2px #fff;
 }
 @keyframes subGlow {
   0% { box-shadow: 0 0 12px #00eaff, 0 0 4px #fff, inset 0 0 8px rgba(0,234,255,0.15); }
@@ -115,7 +111,7 @@ body:after {
   bottom: 40px;
   right: 60px;
   background: rgba(10,10,26,0.65);
-  padding: 18px;
+  padding: 10px;
   border-radius: 16px;
   box-shadow: 0 0 24px #00eaff, 0 0 12px #ff00cc, inset 0 0 8px rgba(0,234,255,0.2);
   border: 2px solid #00eaff;
