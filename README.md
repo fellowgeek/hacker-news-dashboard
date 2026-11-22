@@ -1,111 +1,53 @@
-
 # Hacker News Dashboard
 
-A fullscreen digital signage dashboard for displaying live Hacker News headlines, built with vanilla JS, HTML, and CSS. Designed for offices, hackathons, or personal use to keep up with the latest or top stories on Hacker News.
+A fullscreen Hacker News dashboard with two themes. The page reloads every minute. PHP fetches stories on demand, shares a temporary cache across viewers, and keeps the last edition available during an outage.
 
-## Demo
+## Run locally
 
-[Live Demo](https://fellowgeek.github.io/hacker-news-dashboard/)
-
-![TV Demo](demo.png)
----
-
-## Features
-
-- **Live Headline:** Displays the latest or top Hacker News story in large, readable text.
-- **Upvotes & Relative Time:** Shows upvote count and how long ago the story was posted (e.g., "37 minutes ago").
-- **QR Code:** Scan to open the story on your device instantly.
-- **Live Clock:** Local time displayed in the top-left corner.
-- **Automatic Refresh:** Headlines update every 60 seconds.
-- **Responsive Design:** Looks great on TVs, monitors, and projectors.
-- **Multiple Themes:** Choose from 6 different visual styles including Neon, Newspaper, and Glass.
-
----
-
-## Getting Started
-
-### 1. Clone or Download
+Start PHP’s development server from this folder.
 
 ```sh
-git clone https://github.com/fellowgeek/hacker-news-dashboard.git
-cd hacker-news-dashboard
+php -S 127.0.0.1:8000
 ```
 
-Or [download the ZIP](https://github.com/fellowgeek/hacker-news-dashboard/archive/refs/heads/main.zip) and extract.
+Open [Newspaper](http://127.0.0.1:8000/) or [Pop Art Comic](http://127.0.0.1:8000/?theme=popart-comic). Add `feed=new` for newest stories or `qr=lead` for the lead story's QR code. Newspaper also supports `type=large`.
 
-### 2. Open in Browser
+## Deploy on Nginx
 
-Simply open `index.html` in your web browser. No build step or server required.
+Put this folder on the server and point Nginx at it. Use your existing PHP-FPM pool with PHP 8.4 or later and the cURL, DOM, mbstring, and PDO SQLite extensions. The server needs outbound web access to fetch stories and previews.
 
----
+Add this server block to your Nginx configuration. Replace the hostname, folder path, and PHP-FPM socket with yours.
 
-## Usage
+```nginx
+server {
+    listen 80;
+    server_name hn.example.com;
+    root /srv/hacker-news-dashboard;
 
-### Default Behavior
+    location = / {
+        index index.php;
+    }
 
-- By default, the dashboard shows the **latest Hacker News story** ("new" feed).
+    location = /index.php {
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        fastcgi_pass unix:/run/php/php8.4-fpm.sock;
+    }
 
-### Show Top Stories
+    location /assets/ {
+        try_files $uri =404;
+    }
 
-- To display the top story instead, add `?feed=top` to the URL:
-	- Example: `index.html?feed=top`
+    location / {
+        return 404;
+    }
+}
+```
 
-### Change Theme
+Validate and reload Nginx on the server, then open the site. PHP creates the cache on the first request. If you want a persistent cache, set `HN_CACHE_DIR` to a directory outside the site folder that PHP-FPM can write to.
 
-- To change the visual style, add `?theme=<name>` to the URL.
-- Available themes:
-	- `default` (Clean hacker news theme)
-	- `neon` (Cyberpunk/Sci-fi)
-	- `newspaper` (Classic serif print style)
-	- `popart` (Bold, colorful comic style)
-	- `pastel` (Soft, elegant light mode)
-	- `glass` (Modern frosted glass effect)
-- Example: `index.html?theme=neon`
-- You can combine parameters: `index.html?feed=top&theme=newspaper`
+[Nginx FastCGI documentation](https://nginx.org/en/docs/http/ngx_http_fastcgi_module.html)
 
-### Digital Signage / TV Mode
+## Tests
 
-- For best results, use in fullscreen mode (F11 or browser's fullscreen button).
-- Works on most modern browsers and devices.
-
----
-
-## Customization
-
-- **Themes:** The dashboard supports multiple themes. Check `assets/css/` for `styles-*.css` files to see how they are implemented.
-- **Headline Font:** Fonts are dynamically loaded based on the selected theme.
-- **Colors & Layout:** Edit the specific theme CSS file (e.g., `styles-neon.css`) to customize that theme.
-- **Refresh Interval:** Change the refresh rate in `main.js` (default: 60 seconds).
-- **Feed Type:** Set the `FEED_TYPE` variable in `main.js` to `'top'` or `'new'` for a fixed feed.
-
----
-
-## How It Works
-
-1. Fetches story IDs from the Hacker News API (`https://hacker-news.firebaseio.com/v0/newstories.json` or `topstories.json`).
-2. Loads details for the first story (latest/top).
-3. Renders headline, upvotes, relative time, and QR code.
-4. Updates every minute; relative time and clock update every second.
-
----
-
-## Dependencies
-
-- [QRCode.js](https://github.com/davidshimjs/qrcodejs) for QR code generation (loaded via CDN).
-- [day.js](https://day.js.org/) for date formatting (loaded via CDN).
-
-No build tools or package managers required.
-
----
-
-## Troubleshooting
-
-- **Headline says "Connecting..."**: Likely a network issue or API rate limit. Check your internet connection.
-- **QR code not showing?**: Make sure QRCode.js is loaded (see browser console for errors).
-- **Font not loading?**: Check Google Fonts CDN access.
-
----
-
-## License
-
-MIT
+Run `php tests.php` to check ranking, caching, outage fallback, and publisher previews with fixtures.
