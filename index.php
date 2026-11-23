@@ -55,8 +55,15 @@ try {
     }
 }
 
+$theme = $comic ? 'comic' : 'newspaper';
 $title = $comic ? 'Comic edition' : ($feed === 'new' ? 'New stories' : 'Top stories');
 $data = json_encode($edition, JSON_HEX_TAG | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR);
+
+function assetUrl(string $path): string
+{
+    // The page is refreshed every minute, but browsers and Cloudflare cache its assets.
+    return $path . '?v=' . substr(hash_file('sha256', __DIR__ . '/' . $path), 0, 16);
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -65,12 +72,12 @@ $data = json_encode($edition, JSON_HEX_TAG | JSON_INVALID_UTF8_SUBSTITUTE | JSON
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="refresh" content="60">
   <title>Hacker News · <?= $title ?></title>
-  <link rel="stylesheet" href="assets/css/styles-<?= $comic ? 'comic' : 'newspaper' ?>.css">
+  <link rel="stylesheet" href="<?= assetUrl('assets/css/styles-' . $theme . '.css') ?>">
 <?php if ($qr): ?>
-  <script defer src="assets/vendor/qrcode.min.js"></script>
+  <script defer src="<?= assetUrl('assets/vendor/qrcode.min.js') ?>"></script>
 <?php endif; ?>
-  <script defer src="assets/js/edition-view.js"></script>
-  <script defer src="assets/js/<?= $comic ? 'comic' : 'newspaper' ?>.js"></script>
+  <script defer src="<?= assetUrl('assets/js/edition-view.js') ?>"></script>
+  <script defer src="<?= assetUrl('assets/js/' . $theme . '.js') ?>"></script>
 </head>
 <body>
   <main id="dashboard" data-feed="<?= $feed ?>" data-qr="<?= (int) $qr ?>" data-large="<?= (int) $large ?>"></main>
