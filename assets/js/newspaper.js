@@ -41,6 +41,7 @@
   }
   function makePage(edition, count, image, style, large, square) {
     const page = element('div', 'paper-page measuring');
+    const firstBrief = style.singleRail ? 2 : 3;
     page.classList.toggle('large-type', large);
     page.classList.toggle('square-page', square);
     page.classList.toggle('compact', style.compact);
@@ -52,17 +53,17 @@
     if (count > 1) {
       const rail = element('section', 'paper-rail');
       rail.setAttribute('aria-label', 'More headlines');
-      for (const story of edition.stories.slice(1, Math.min(3, count))) rail.append(brief(story, style.railDecks));
+      for (const story of edition.stories.slice(1, Math.min(firstBrief, count))) rail.append(brief(story, style.railDecks));
       above.append(rail);
     } else {
       above.classList.add('solo');
     }
     spread.append(above);
-    if (count > 3) {
+    if (count > firstBrief) {
       const below = element('section', 'paper-briefs');
       below.setAttribute('aria-label', 'In brief');
-      below.style.setProperty('--columns', count - 3);
-      for (const story of edition.stories.slice(3, count)) below.append(brief(story));
+      below.style.setProperty('--columns', count - firstBrief);
+      for (const story of edition.stories.slice(firstBrief, count)) below.append(brief(story));
       spread.append(below);
     } else {
       spread.classList.add('single-row');
@@ -99,14 +100,19 @@
       const narrow = matchMedia('(max-width: 700px) and (max-aspect-ratio: 1/1)').matches;
       const square = !narrow && innerWidth / innerHeight < 1.55;
       const regular = { image: !square, deck: true, railDecks: true, compact: false };
+      const compact = { ...regular, railDecks: false, compact: true };
       const six = Math.min(large || square ? 5 : 6, edition.stories.length);
       const five = Math.min(5, six);
       const choices = [];
       if (!large && !square && !narrow && edition.stories.length >= 7) choices.push([7, regular]);
       choices.push([six, regular], [six, { ...regular, railDecks: false }],
-        [six, { ...regular, railDecks: false, wide: true }], [six, { ...regular, railDecks: false, compact: true }],
-        [six, { ...regular, railDecks: false, compact: true, wide: true }], [six, { image: false, deck: true, compact: true }],
+        [six, { ...regular, railDecks: false, wide: true }], [six, compact],
+        [six, { ...compact, wide: true }], [five, { ...compact, singleRail: true }], [six, { image: false, deck: true, compact: true }],
         [five, { image: false, deck: true, compact: true }], [five, { image: false, deck: false, compact: true }]);
+      // Give long headlines more column space before dropping another story.
+      for (let count = five; count >= 2; count--) {
+        choices.push([count, { singleRail: true, compact: true }]);
+      }
       let next;
       for (const [count, style] of choices) {
         next?.remove();

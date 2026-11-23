@@ -116,7 +116,7 @@ h1, h2, p, figure { margin: 0; }
   min-height: 0;
   flex: 1;
   display: grid;
-  grid-template-rows: minmax(0, 1.98fr) minmax(0, 1fr);
+  grid-template-rows: minmax(min-content, 1.98fr) minmax(min-content, 1fr);
   gap: calc(27 * var(--u));
   margin-top: calc(24 * var(--u));
 }
@@ -237,6 +237,7 @@ h1, h2, p, figure { margin: 0; }
 .paper-briefs .story-title { font-size: calc(var(--brief-size) * var(--u)); }
 .paper-briefs .wordy .story-title { font-size: calc((var(--brief-size) - 4) * var(--u)); }
 .compact { --lead-size: 76; --rail-size: 54; --brief-size: 46; --deck-size: 34; }
+.compact .paper-spread { row-gap: calc(20 * var(--u)); }
 .large-type { --lead-size: 99; --rail-size: 72; --brief-size: 64; }
 .large-type.compact { --lead-size: 86; --rail-size: 64; --brief-size: 54; }
 .square-page { --u: min(.065vw, .093vh); padding: 5vh 5vw; }
