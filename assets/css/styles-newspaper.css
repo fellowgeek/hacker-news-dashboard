@@ -85,22 +85,24 @@ h1, h2, p, figure { margin: 0; }
   text-align: center;
   white-space: nowrap;
 }
-.edition-date, .edition-section {
+.edition-dateline, .edition-section {
   font-weight: 700;
   font-size: calc(35 * var(--u));
   line-height: 1.1;
   letter-spacing: -.023em;
 }
+.edition-dateline { position: relative; }
 .edition-section { position: relative; justify-self: end; text-align: right; }
-.edition-state {
+.edition-clock, .edition-state {
   position: absolute;
   top: 100%;
-  right: 0;
   white-space: nowrap;
   color: var(--fine-ink);
   font: 600 calc(17 * var(--u))/1.05 var(--sans);
   letter-spacing: 0;
 }
+.edition-clock { left: 0; font-variant-numeric: tabular-nums; }
+.edition-state { right: 0; }
 .edition-state:empty { display: none; }
 .lead-qr {
   position: absolute;
@@ -243,7 +245,7 @@ h1, h2, p, figure { margin: 0; }
 .square-page { --u: min(.065vw, .093vh); padding: 5vh 5vw; }
 .square-page .above-fold { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
 .square-page .masthead h1 { font-size: calc(92 * var(--u)); }
-.square-page .edition-date, .square-page .edition-section { font-size: calc(25 * var(--u)); }
+.square-page .edition-dateline, .square-page .edition-section { font-size: calc(25 * var(--u)); }
 .index-layout .paper-spread { display: flex; flex-direction: column; justify-content: space-between; gap: calc(6 * var(--u)); }
 .index-layout .above-fold, .index-layout .paper-rail, .index-layout .paper-briefs { display: contents; }
 .index-layout .paper-lead, .index-layout .paper-rail .paper-story, .index-layout .paper-briefs .paper-story {
@@ -272,8 +274,8 @@ h1, h2, p, figure { margin: 0; }
   }
   .masthead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 3px 8px; border-width: 6px; }
   .masthead h1 { order: -1; width: 100%; top: 0; font-size: min(14vw, 68px); }
-  .edition-date, .edition-section { font-size: 15px; }
-  .edition-state { position: static; display: block; font-size: 12px; }
+  .edition-dateline, .edition-section { font-size: 15px; }
+  .edition-clock, .edition-state { position: static; display: block; font-size: 12px; }
   .lead-qr { position: static; display: inline-block; transform: none; margin: 0 6px; vertical-align: middle; }
   .lead-qr img, .lead-qr canvas { width: 48px; height: 48px; }
   .paper-spread, .above-fold, .paper-briefs { display: block; }

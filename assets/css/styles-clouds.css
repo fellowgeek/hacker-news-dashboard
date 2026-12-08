@@ -171,7 +171,7 @@ button { color: inherit; font: inherit; }
   text-wrap: balance;
   text-shadow: 0 .09em .45em rgb(12 37 64 / 46%);
 }
-.clouds-story .story-title { max-width: min(21ch, 62vw, 64rem); }
+.clouds-story .story-title { max-width: 70%; }
 .clouds-story .story-title a:focus-visible { outline-offset: .06em; }
 .clouds-story .story-title a:hover {
   text-decoration: underline;

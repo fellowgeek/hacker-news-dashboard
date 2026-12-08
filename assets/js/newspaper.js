@@ -2,6 +2,7 @@
   const app = window.HNDashboard;
   const dateFormat = new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
   const timeFormat = new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  const clockFormat = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
   const { element, excerpt, headline, metadata, fitSources, loadImage, onResize, qrLink } = app;
   function brief(story, allowDeck = false) {
     const article = element('article', 'paper-story');
@@ -31,12 +32,17 @@
     const header = element('header', 'masthead');
     const date = element('time', 'edition-date', dateFormat.format(rankedAt * 1000));
     date.dateTime = new Date(rankedAt * 1000).toISOString();
+    const localTime = clockFormat.format(Date.now());
+    const clock = element('time', 'edition-clock', localTime);
+    clock.dateTime = localTime;
+    const dateline = element('div', 'edition-dateline');
+    dateline.append(date, clock);
     const section = element('div', 'edition-section');
     section.append(element('span', '', feed === 'new' ? 'New stories' : 'Top stories'));
     if (Date.now() / 1000 - rankedAt >= 180) {
       section.append(element('small', 'edition-state', 'Last updated ' + timeFormat.format(rankedAt * 1000)));
     }
-    header.append(date, element('h1', '', 'Hacker News'), section);
+    header.append(dateline, element('h1', '', 'Hacker News'), section);
     return header;
   }
   function makePage(edition, count, image, style, large, square) {
@@ -84,6 +90,18 @@
       title.offsetHeight <= parseFloat(getComputedStyle(title).lineHeight) * 2 + 1);
   }
   app.render = async (root, edition, { feed, large, qr }) => {
+    function updateClock() {
+      const now = Date.now();
+      const clock = root.querySelector('.edition-clock');
+      if (clock) {
+        const localTime = clockFormat.format(now);
+        clock.textContent = localTime;
+        clock.dateTime = localTime;
+      }
+      setTimeout(updateClock, 60000 - now % 60000);
+    }
+    updateClock();
+
     if (!edition?.stories.length) {
       const page = element('div', 'paper-page');
       page.append(masthead(feed, Date.now() / 1000));
