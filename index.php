@@ -35,13 +35,18 @@ if (isset($_GET['image'])) {
     exit;
 }
 
-$comic = ($_GET['theme'] ?? '') === 'popart-comic';
+$theme = match ($_GET['theme'] ?? '') {
+    'popart-comic' => 'comic',
+    'clouds' => 'clouds',
+    default => 'newspaper',
+};
+$editionRequest = $theme === 'clouds' && ($_GET['format'] ?? '') === 'edition';
 $feed = ($_GET['feed'] ?? '') === 'new' ? 'new' : 'top';
 $qr = ($_GET['qr'] ?? '') === 'lead';
 $large = ($_GET['type'] ?? '') === 'large';
 $edition = null;
 
-header('Content-Type: text/html; charset=utf-8');
+header('Content-Type: ' . ($editionRequest ? 'application/json' : 'text/html') . '; charset=utf-8');
 header('Cache-Control: no-store');
 try {
     $store = new Store();
@@ -55,9 +60,16 @@ try {
     }
 }
 
-$theme = $comic ? 'comic' : 'newspaper';
-$title = $comic ? 'Comic edition' : ($feed === 'new' ? 'New stories' : 'Top stories');
 $data = json_encode($edition, JSON_HEX_TAG | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR);
+if ($editionRequest) {
+    echo $data;
+    exit;
+}
+$title = match ($theme) {
+    'comic' => 'Comic edition',
+    'clouds' => 'Clouds',
+    default => $feed === 'new' ? 'New stories' : 'Top stories',
+};
 
 function assetUrl(string $path): string
 {
@@ -70,7 +82,9 @@ function assetUrl(string $path): string
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+<?php if ($theme !== 'clouds'): ?>
   <meta http-equiv="refresh" content="60">
+<?php endif; ?>
   <title>Hacker News · <?= $title ?></title>
   <link rel="stylesheet" href="<?= assetUrl('assets/css/styles-' . $theme . '.css') ?>">
 <?php if ($qr): ?>

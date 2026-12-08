@@ -1,6 +1,6 @@
 # Hacker News Dashboard
 
-A fullscreen Hacker News dashboard with two themes. The page reloads every minute. PHP fetches stories on demand, shares a temporary cache across viewers, and keeps the last edition available during an outage.
+A fullscreen Hacker News dashboard with three themes. PHP fetches stories on demand, shares a temporary cache across viewers, and keeps the last edition available during an outage.
 
 ## Run locally
 
@@ -10,7 +10,9 @@ Start PHP’s development server from this folder.
 php -S 127.0.0.1:8000
 ```
 
-Open [Newspaper](http://127.0.0.1:8000/) or [Pop Art Comic](http://127.0.0.1:8000/?theme=popart-comic). Add `feed=new` for newest stories or `qr=lead` for the lead story's QR code. Newspaper also supports `type=large`.
+Open [Newspaper](http://127.0.0.1:8000/), [Pop Art Comic](http://127.0.0.1:8000/?theme=popart-comic), or [Clouds](http://127.0.0.1:8000/?theme=clouds). Add `feed=new` for newest stories or `qr=lead` for the lead story's QR code. Newspaper also supports `type=large`.
+
+Clouds displays up to five stories for 15 seconds each, alongside the viewer's local date and time. Select a story marker to jump to a headline or use Tab to reveal the playback controls. Clouds refreshes the feed in the background. Newspaper and Pop Art Comic reload every minute. Clouds uses the original daytime gradient and cloud texture with adapted sprite generation code from [Clouds using CSS 3D Transforms by Jaume Sánchez (spite)](https://codepen.io/spite/pen/DgQzLv).
 
 ## Deploy on Nginx
 
