@@ -87,7 +87,7 @@ function assetUrl(string $path): string
 <?php endif; ?>
   <title>Hacker News · <?= $title ?></title>
   <link rel="stylesheet" href="<?= assetUrl('assets/css/styles-' . $theme . '.css') ?>">
-<?php if ($qr): ?>
+<?php if ($qr || $theme === 'clouds'): ?>
   <script defer src="<?= assetUrl('assets/vendor/qrcode.min.js') ?>"></script>
 <?php endif; ?>
   <script defer src="<?= assetUrl('assets/js/edition-view.js') ?>"></script>

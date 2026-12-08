@@ -10,9 +10,9 @@ Start PHP’s development server from this folder.
 php -S 127.0.0.1:8000
 ```
 
-Open [Newspaper](http://127.0.0.1:8000/), [Pop Art Comic](http://127.0.0.1:8000/?theme=popart-comic), or [Clouds](http://127.0.0.1:8000/?theme=clouds). Add `feed=new` for newest stories or `qr=lead` for the lead story's QR code. Newspaper also supports `type=large`.
+Open [Newspaper](http://127.0.0.1:8000/), [Pop Art Comic](http://127.0.0.1:8000/?theme=popart-comic), or [Clouds](http://127.0.0.1:8000/?theme=clouds). Add `feed=new` for newest stories. Newspaper and Pop Art Comic support `qr=lead` for the lead story's QR code. Newspaper also supports `type=large`.
 
-Clouds displays up to five stories for 15 seconds each, alongside the viewer's local date and time. Select a story marker to jump to a headline or use Tab to reveal the playback controls. Clouds refreshes the feed in the background. Newspaper and Pop Art Comic reload every minute. Clouds uses the original daytime gradient and cloud texture with adapted sprite generation code from [Clouds using CSS 3D Transforms by Jaume Sánchez (spite)](https://codepen.io/spite/pen/DgQzLv).
+Clouds displays up to five stories for 15 seconds each, alongside the viewer's local date and time. The QR code opens the current story and updates as headlines rotate. Select a story marker to jump to a headline or use Tab to reveal the playback controls. Clouds refreshes the feed in the background. Newspaper and Pop Art Comic reload every minute. Clouds uses the original daytime gradient and cloud texture with adapted sprite generation code from [Clouds using CSS 3D Transforms by Jaume Sánchez (spite)](https://codepen.io/spite/pen/DgQzLv).
 
 ## Deploy on Nginx
 

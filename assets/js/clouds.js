@@ -64,7 +64,7 @@
     return control;
   }
 
-  function storyView(story, index, total, qr) {
+  function storyView(story, index, total) {
     const article = element('article', 'clouds-story');
     article.setAttribute('aria-label', 'Story ' + (index + 1) + ' of ' + total);
     article.append(headline(story));
@@ -78,12 +78,10 @@
       details.append(discussion);
     }
     article.append(details);
-    const code = index === 0 && qr && qrLink(story, 92);
-    if (code) article.append(code);
     return article;
   }
 
-  app.render = (root, edition, { feed, qr }) => {
+  app.render = (root, edition, { feed }) => {
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const canHover = matchMedia('(hover: hover)');
     const feedLabel = feed === 'new' ? 'Newest stories' : 'Top stories';
@@ -172,7 +170,13 @@
         waiting.setAttribute('role', 'status');
         stage.replaceChildren(waiting);
       } else {
-        stage.replaceChildren(storyView(story, index, stories.length, qr));
+        stage.replaceChildren(storyView(story, index, stories.length));
+        const code = qrLink(story, 216);
+        if (code) {
+          code.className = 'clouds-story-qr';
+          code.setAttribute('aria-label', 'Open current story: ' + story.title);
+          stage.append(code);
+        }
       }
       tracks.hidden = !story;
       updateTransport();
@@ -197,7 +201,7 @@
 
     function canRotate() {
       return !paused && !document.hidden && !stage.contains(document.activeElement)
-        && !(canHover.matches && stage.querySelector('.clouds-story > :hover'));
+        && !(canHover.matches && stage.querySelector('.clouds-story > :hover, .clouds-story-qr:hover'));
     }
 
     function schedule() {

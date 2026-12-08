@@ -53,9 +53,7 @@ button { color: inherit; font: inherit; }
   content: '';
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(0deg, rgb(14 41 70 / 73%), transparent 30%, transparent 84%, rgb(20 51 82 / 25%)),
-    linear-gradient(90deg, rgb(18 46 79 / 38%), rgb(20 51 82 / 35%) 56%, transparent 79%);
+  background-color: rgb(8 25 44 / 24%);
 }
 .clouds-world {
   position: absolute;
@@ -153,6 +151,7 @@ button { color: inherit; font: inherit; }
   flex-direction: column;
 }
 .clouds-stage {
+  position: relative;
   display: grid;
   flex: 1;
   align-items: center;
@@ -217,12 +216,22 @@ button { color: inherit; font: inherit; }
   text-underline-offset: .23em;
 }
 .clouds-discussion:hover { text-decoration-color: currentColor; }
-.clouds-story .lead-qr {
+.clouds-story-qr {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-end: clamp(1rem, 2.4vh, 2.5rem);
+  justify-self: end;
   display: inline-grid;
-  margin-top: 1.125rem;
-  padding: .42rem;
-  border-radius: .2rem;
+  padding: clamp(.65rem, 1.15vh, 1.5rem);
+  border-radius: .4rem;
   background: white;
+  box-shadow: 0 .35rem 1.1rem rgb(8 25 44 / 30%);
+}
+.clouds-story-qr img,
+.clouds-story-qr canvas {
+  width: clamp(5rem, 10vh, 13.5rem);
+  height: auto;
+  image-rendering: pixelated;
 }
 .clouds-empty { font-size: clamp(2.65rem, 5.2vw, 5rem); }
 
@@ -347,10 +356,6 @@ button { color: inherit; font: inherit; }
   .clouds-header { gap: .75rem; }
   .clouds-date { max-width: 13rem; }
   .clouds-world { inset: 3% 1% 40% -21%; }
-  .clouds-sky::after {
-    background: linear-gradient(0deg, rgb(14 41 70 / 85%) 4%, rgb(20 51 82 / 48%) 38%,
-      rgb(20 51 82 / 66%) 52%, rgb(20 51 82 / 52%) 65%, rgb(20 51 82 / 12%) 78%, rgb(20 51 82 / 76%));
-  }
   .clouds-stage {
     align-items: end;
     padding-top: clamp(5rem, 16vh, 10rem);
@@ -360,6 +365,7 @@ button { color: inherit; font: inherit; }
     max-width: 21ch;
     font-size: clamp(2.6rem, 8.9vw, 4.6rem);
   }
+  .clouds-story-qr { position: static; margin-top: 1rem; }
   .clouds-footer {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 0 1rem;
